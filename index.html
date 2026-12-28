@@ -3,12 +3,29 @@
 <head>
 <meta charset="utf-8">
 <style>
-  html, body {
-    margin: 0;
-    height: 100%;
-    background: #000 url('bg.jpg') center / cover no-repeat;
-  }
+  html, body { margin:0; height:100%; overflow:hidden; background:#000; }
+  .slide { position:fixed; top:0; left:0; width:100%; height:100%;
+           background:center / cover no-repeat;
+           opacity:0; transition:opacity 2s; }
 </style>
 </head>
-<body></body>
+<body>
+<script>
+  var pics = ["bg.jpg", "bg2.jpg", "bg3.jpg"];
+  var slides = pics.map(function (p) {
+    var d = document.createElement("div");
+    d.className = "slide";
+    d.style.backgroundImage = "url('" + p + "')";
+    document.body.appendChild(d);
+    return d;
+  });
+  var i = 0;
+  slides[0].style.opacity = 1;
+  setInterval(function () {
+    slides[i].style.opacity = 0;
+    i = (i + 1) % slides.length;
+    slides[i].style.opacity = 1;
+  }, 7000);
+</script>
+</body>
 </html>
